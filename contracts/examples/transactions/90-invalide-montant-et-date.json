@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "source_transaction_id": "SYN-INVALID-0001",
+  "transaction_type": "PAYMENT",
+  "channel": "POS",
+  "status": "BOOKED",
+  "occurred_at": "2026-12-01T10:00:00",
+  "legs": [
+    {
+      "side": "DEBIT",
+      "account_scope": "INTERNAL",
+      "account_ref": "acc_tok_q1w2e3r4",
+      "amount": { "value": 1500.5, "currency": "EUR" }
+    }
+  ]
+}
