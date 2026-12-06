@@ -1,0 +1,5 @@
+# Dépendances directes d'exécution ; requirements.txt en est la liste verrouillée complète.
+fastapi==0.165.2
+uvicorn==0.55.0
+pydantic==2.14.4
+pydantic-settings==2.16.4

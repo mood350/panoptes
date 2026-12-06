@@ -1,0 +1,8 @@
+# Profil utilisé par Docker Compose : les hôtes sont les noms des services du réseau interne.
+spring:
+  datasource:
+    url: ${PANOPTES_DB_URL:jdbc:postgresql://postgres:5432/panoptes}
+
+panoptes:
+  risk-engine:
+    base-url: ${PANOPTES_RISK_ENGINE_URL:http://risk-engine:8000}
