@@ -1,0 +1,60 @@
+# PROPOSITION. Filet de sécurité seulement : ne jamais placer d'information
+# confidentielle dans ce dossier de travail, ignorée ou non. Le dépôt est public.
+
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+secrets/
+credentials*.json
+service-account*.json
+
+# Données : jamais de données réelles dans ce dépôt
+*.dump
+*.sql.gz
+data/real/
+exports/
+
+# Outils locaux
+.claude/settings.local.json
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Java
+target/
+build/
+.gradle/
+*.class
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Journaux
+*.log

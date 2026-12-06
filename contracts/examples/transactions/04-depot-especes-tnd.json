@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "source_transaction_id": "SYN-MFI-DEP-000913",
+  "transaction_type": "CASH_DEPOSIT",
+  "channel": "BRANCH",
+  "status": "BOOKED",
+  "occurred_at": "2026-12-01T10:42:10+01:00",
+  "source_timezone": "Africa/Tunis",
+  "initiation_country": "TN",
+  "legs": [
+    {
+      "side": "CREDIT",
+      "account_scope": "INTERNAL",
+      "account_ref": "acc_tok_t7w3e9xb",
+      "party_ref": "pty_tok_h2k8p5ru",
+      "country_code": "TN",
+      "amount": { "value": "1250.500", "currency": "TND" }
+    }
+  ]
+}
