@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Droits minimaux : lecture du code uniquement. Aucun secret utilisé.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  platform-api:
+    name: platform-api (Java)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: services/platform-api
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+      # Tests unitaires (surefire) et d'intégration avec PostgreSQL via Testcontainers (failsafe).
+      - run: ./mvnw -B -ntp verify
+
+  risk-engine:
+    name: risk-engine (Python)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: services/risk-engine
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14" # même version mineure que l'image python:3.14.10
+      - run: python -m pip install --no-deps --require-hashes -r requirements-dev.txt
+      - run: python -m ruff check .
+      - run: python -m ruff format --check .
+      - run: python -m pytest
+
+  stack:
+    name: Docker Compose (smoke)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    needs: [platform-api, risk-engine]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: cp .env.example .env
+      - run: docker compose up -d --build --wait
+      - run: bash tests/smoke/stack-smoke.sh
+      - if: failure()
+        run: docker compose ps && docker compose logs --no-color
+      - if: always()
+        run: docker compose down --volumes --remove-orphans

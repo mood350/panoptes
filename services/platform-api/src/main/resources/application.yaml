@@ -1,0 +1,50 @@
+# Configuration par défaut : développement local. Aucune valeur secrète ici ;
+# les mots de passe viennent de l'environnement (voir .env.example à la racine).
+spring:
+  application:
+    name: platform-api
+  datasource:
+    url: ${PANOPTES_DB_URL:jdbc:postgresql://localhost:5432/panoptes}
+    username: ${PANOPTES_DB_APP_USER:panoptes_app}
+    password: ${PANOPTES_DB_APP_PASSWORD:}
+    hikari:
+      # Démarre même si la base n'est pas encore prête ; la sonde readiness le signale.
+      initialization-fail-timeout: -1
+  mvc:
+    problemdetails:
+      enabled: true
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: ${PLATFORM_API_PORT:8080}
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+      group:
+        readiness:
+          include: readinessState,db
+  info:
+    env:
+      enabled: false
+
+logging:
+  structured:
+    format:
+      console: ecs
+
+panoptes:
+  risk-engine:
+    base-url: ${PANOPTES_RISK_ENGINE_URL:http://localhost:8000}

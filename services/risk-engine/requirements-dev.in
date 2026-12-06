@@ -1,0 +1,6 @@
+# Dépendances de test, en plus de l'exécution. requirements-dev.txt = liste verrouillée complète (exécution + test).
+-c requirements.txt
+-r requirements.in
+pytest==9.2.0
+httpx==0.29.0
+ruff==0.17.6
