@@ -1,0 +1,21 @@
+{
+  "type": "https://docs.panoptes.example/errors/validation-failed",
+  "title": "La transaction ne respecte pas le contrat",
+  "status": 422,
+  "detail": "2 champs invalides. Le message a été mis en quarantaine ; aucune transaction n'a été créée.",
+  "code": "VALIDATION_FAILED",
+  "correlation_id": "corr-7d1e9a40",
+  "quarantine_id": "qtn_8XK2M4P9Q1R7T3V5",
+  "errors": [
+    {
+      "pointer": "/legs/0/amount/value",
+      "code": "DECIMAL_STRING_REQUIRED",
+      "message": "Le montant doit être une chaîne décimale, par exemple \"1500.50\"."
+    },
+    {
+      "pointer": "/occurred_at",
+      "code": "TIMEZONE_OFFSET_REQUIRED",
+      "message": "La date doit contenir un décalage horaire, par exemple \"2026-12-01T10:00:00+01:00\"."
+    }
+  ]
+}

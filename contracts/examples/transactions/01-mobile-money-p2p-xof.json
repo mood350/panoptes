@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "source_transaction_id": "SYN-MM-2026-000184213",
+  "transaction_type": "TRANSFER",
+  "source_transaction_type": "P2P",
+  "channel": "USSD",
+  "source_channel": "USSD_P2P",
+  "status": "BOOKED",
+  "source_status": "SUCCESS",
+  "occurred_at": "2026-11-28T14:03:27+00:00",
+  "source_timezone": "Africa/Abidjan",
+  "initiation_country": "CI",
+  "legs": [
+    {
+      "side": "DEBIT",
+      "account_scope": "INTERNAL",
+      "account_ref": "acc_tok_9f3k2m7q",
+      "party_ref": "pty_tok_41xz8w2c",
+      "country_code": "CI",
+      "amount": { "value": "25000", "currency": "XOF" }
+    },
+    {
+      "side": "CREDIT",
+      "account_scope": "INTERNAL",
+      "account_ref": "acc_tok_2b7n5r1d",
+      "party_ref": "pty_tok_77qe3v9h",
+      "country_code": "CI",
+      "amount": { "value": "25000", "currency": "XOF" }
+    }
+  ]
+}

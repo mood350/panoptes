@@ -1,0 +1,11 @@
+# PROPOSITION. Toute modification exige la revue du titulaire.
+*                     @mood350
+
+# Fichiers juridiques et de sécurité : à garder explicites si d'autres responsables sont ajoutés.
+/LICENSE              @mood350
+/THIRD_PARTY_NOTICES.md @mood350
+/SECURITY.md          @mood350
+/AGENTS.md            @mood350
+/.github/             @mood350
+/contracts/           @mood350
+/docs-public/legal/   @mood350
