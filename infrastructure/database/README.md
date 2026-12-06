@@ -1,6 +1,26 @@
 # infrastructure/database
 
-- `init/` : scripts exécutés **une seule fois** par l'image PostgreSQL, à la création du volume.
-  - `01-create-app-role.sh` crée le compte applicatif `PANOPTES_DB_APP_USER`, sans droits d'administration (ni superutilisateur, ni création de base ou de rôle, ni contournement des politiques RLS).
-- Le schéma (migrations Flyway) sera introduit avec le premier ticket qui stocke des données.
-- Après une modification de `init/`, recréer le volume : `scripts/dev-reset.sh`.
+## Comptes
+
+`init/01-create-roles.sh` est exécuté **une seule fois** par l'image PostgreSQL, à la création du volume. Il crée :
+
+| Compte | Variable | Rôle |
+|---|---|---|
+| Administrateur du conteneur | `POSTGRES_USER` | Initialisation seulement ; jamais utilisé par l'application |
+| Compte de migration | `PANOPTES_DB_MIGRATOR_USER` | Propriétaire du schéma `panoptes` et de ses tables ; exécute Flyway au démarrage de `platform-api` |
+| Compte applicatif | `PANOPTES_DB_APP_USER` | Seul compte qui sert les requêtes ; jamais propriétaire, soumis à la RLS |
+
+Aucun des deux comptes n'est superutilisateur, ni ne peut créer de base ou de rôle, ni contourner la RLS (`NOBYPASSRLS`). Le compte applicatif ne peut rien créer, ni dans `panoptes` ni dans `public`. Ses droits sur les tables sont accordés table par table par les migrations.
+
+Après une modification de `init/`, recréer le volume : `scripts/dev-reset.sh` (les données locales sont perdues).
+
+## Schéma et isolation (PAN-002, ADR-003)
+
+Migrations : `services/platform-api/src/main/resources/db/migration/`. `V1__identity_and_tenancy.sql` crée les établissements (`tenant`), les comptes (`user_account`), les appartenances et leurs rôles, les rôles de plateforme, les intégrations machine et le catalogue des rôles et permissions.
+
+- RLS **activée et forcée** sur toute table hors catalogue ; un test échoue si une table est ajoutée sans cela.
+- Le contexte est posé par `platform-api` au début de chaque transaction (`set_config(..., true)`) et disparaît à sa fin : une connexion rendue au pool n'en porte aucun.
+- Sans contexte, le compte applicatif ne voit aucune ligne.
+- Résolution d'une personne ou d'une intégration avant de connaître l'établissement : transaction en lecture seule, limitée au principal, inopérante dès qu'un contexte d'établissement est posé.
+
+Limites (ADR-003) : la RLS ne protège ni contre une injection SQL capable de redéfinir le contexte, ni contre le propriétaire des tables ou un administrateur de base. Les requêtes doivent rester paramétrées.

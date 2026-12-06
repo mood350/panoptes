@@ -80,7 +80,8 @@ La CI (`.github/workflows/ci.yml`) lance ces commandes puis l'environnement Comp
 - Le realm Keycloak versionné ne contient aucun secret : ses valeurs `${...}` viennent de `.env`. Après une modification du realm, `scripts/dev-reset.sh` (l'import est ignoré si le realm existe déjà).
 - Les mots de passe de `.env.example` sont fictifs et propres au poste ; ne jamais les réutiliser ailleurs. `.env` n'est jamais versionné.
 - `risk-engine` et PostgreSQL ne partagent aucun réseau : le service Python ne peut pas joindre la base (vérifié par le smoke test et par un test Python).
-- `platform-api` se connecte avec un compte sans droits d'administration.
+- `platform-api` se connecte avec un compte sans droits d'administration, soumis à la RLS ; les migrations Flyway passent par un compte de migration distinct (`infrastructure/database/README.md`).
+- Après une mise à jour qui modifie `infrastructure/database/init/` (par exemple l'ajout du compte de migration), recréer le volume : `scripts/dev-reset.sh`.
 - Les erreurs suivent le format Problem Details du contrat public (`code`, `correlation_id`), sans détail technique.
 
 ## Mettre à jour une dépendance
