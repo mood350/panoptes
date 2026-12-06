@@ -22,9 +22,20 @@ docker compose exec -T risk-engine python -c "import socket; socket.create_conne
   && fail "risk-engine joint PostgreSQL" || true
 docker compose exec -T risk-engine python -c "import socket; socket.create_connection(('1.1.1.1', 443), 3)" 2>/dev/null \
   && fail "risk-engine joint l'extérieur" || true
-# platform-api se connecte avec le compte applicatif, sans droits d'administration
-docker compose exec -T postgres psql -U "${POSTGRES_USER:-panoptes_admin}" -d "${POSTGRES_DB:-panoptes}" -tAc \
-  "select rolsuper or rolcreaterole or rolcreatedb from pg_roles where rolname='${PANOPTES_DB_APP_USER:-panoptes_app}'" \
+# platform-api se connecte avec le compte applicatif, sans droits d'administration ni contournement de la RLS
+PSQL=(docker compose exec -T postgres psql -U "${POSTGRES_USER:-panoptes_admin}" -d "${POSTGRES_DB:-panoptes}" -tAc)
+APP_ROLE="${PANOPTES_DB_APP_USER:-panoptes_app}"
+"${PSQL[@]}" "select rolsuper or rolcreaterole or rolcreatedb or rolbypassrls from pg_roles where rolname='$APP_ROLE'" \
   | grep -qx f || fail "compte applicatif trop privilégié"
+# Migrations appliquées par le compte de migration (PAN-002 lot B)
+"${PSQL[@]}" "select installed_by from panoptes.flyway_schema_history where version='1' and success" \
+  | grep -qx "${PANOPTES_DB_MIGRATOR_USER:-panoptes_migrator}" || fail "migration V1 absente ou mal attribuée"
+# RLS activée et forcée sur les tables d'identité et d'établissement
+"${PSQL[@]}" "select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='panoptes'
+  and c.relname in ('tenant','user_account','tenant_membership','membership_role','platform_role_assignment','integration')
+  and c.relrowsecurity and c.relforcerowsecurity" | grep -qx 6 || fail "RLS absente ou non forcée"
+# Le compte applicatif, sans contexte d'établissement, ne voit aucune ligne
+"${PSQL[@]}" "set role $APP_ROLE; select (select count(*) from panoptes.tenant) + (select count(*) from panoptes.integration)" \
+  | tail -1 | grep -qx 0 || fail "lignes visibles sans contexte tenant"
 
 echo "Smoke test : OK"

@@ -4,7 +4,7 @@ PANOPTES est distribué sous [licence MIT](LICENSE). Cette licence s'applique au
 
 ## Inventaire
 
-État au 2026-12-06 (`main` + PAN-002 lot A). **Le dépôt source ne contient aucun code tiers** : seuls des fichiers écrits pour PANOPTES et les scripts Maven Wrapper (Apache-2.0, en-tête conservé dans `mvnw` et `mvnw.cmd`). En revanche, **les artefacts construits à partir du dépôt embarquent des composants tiers** : le jar exécutable de `platform-api` et les images Docker de `platform-api` et `risk-engine`. Ces images sont construites localement et en CI ; elles ne sont pas publiées à ce jour. Si elles l'étaient, les composants ci-dessous seraient redistribués.
+État au 2026-12-06 (`main` + PAN-002 lots A et B). **Le dépôt source ne contient aucun code tiers** : seuls des fichiers écrits pour PANOPTES et les scripts Maven Wrapper (Apache-2.0, en-tête conservé dans `mvnw` et `mvnw.cmd`). En revanche, **les artefacts construits à partir du dépôt embarquent des composants tiers** : le jar exécutable de `platform-api` et les images Docker de `platform-api` et `risk-engine`. Ces images sont construites localement et en CI ; elles ne sont pas publiées à ce jour. Si elles l'étaient, les composants ci-dessous seraient redistribués.
 
 Inventaire établi à partir de ce qui est réellement embarqué :
 - jar `platform-api` : contenu de `BOOT-INF/lib` après `./mvnw package`, licences relevées par CycloneDX (`org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeBom`, exécuté ponctuellement, non ajouté au projet) ;
@@ -16,7 +16,7 @@ Inventaire établi à partir de ce qui est réellement embarqué :
 
 | Composants | Version | Licence (SPDX) |
 |---|---|---|
-| Spring Boot (`spring-boot`, `-autoconfigure`, `-actuator`, `-actuator-autoconfigure`, `-health`, `-http-converter`, `-jackson`, `-jdbc`, `-micrometer-metrics`, `-micrometer-observation`, `-persistence`, `-servlet`, `-sql`, `-tomcat`, `-transaction`, `-validation`, `-web-server`, `-webmvc`, `-jarmode-tools`, chargeur du jar) | 4.2.0 | Apache-2.0 |
+| Spring Boot (`spring-boot`, `-autoconfigure`, `-actuator`, `-actuator-autoconfigure`, `-flyway`, `-health`, `-http-converter`, `-jackson`, `-jdbc`, `-micrometer-metrics`, `-micrometer-observation`, `-persistence`, `-servlet`, `-sql`, `-tomcat`, `-transaction`, `-validation`, `-web-server`, `-webmvc`, `-jarmode-tools`, chargeur du jar) | 4.2.0 | Apache-2.0 |
 | Spring Framework (`spring-core`, `-beans`, `-context`, `-aop`, `-expression`, `-jdbc`, `-tx`, `-web`, `-webmvc`) | 7.1.0 | Apache-2.0 |
 | Apache Tomcat embarqué (`tomcat-embed-core`, `-el`, `-websocket`) | 11.0.27 | Apache-2.0 |
 | Jackson (`jackson-core`, `jackson-databind` 3.1.8 ; `jackson-annotations` 2.21) | 3.1.8 / 2.21 | Apache-2.0 |
@@ -24,6 +24,7 @@ Inventaire établi à partir de ce qui est réellement embarqué :
 | Jakarta Validation API | 3.1.1 | Apache-2.0 |
 | Jakarta Annotations API | 3.0.0 | EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0 |
 | HikariCP | 7.1.0 | Apache-2.0 |
+| Flyway (`flyway-core`, `flyway-database-postgresql`), ajouté par PAN-002 lot B | 12.11.0 | Apache-2.0 (vérifié par CycloneDX ; aucune dépendance transitive nouvelle hors Jackson, déjà présent) |
 | Pilote JDBC PostgreSQL (`org.postgresql:postgresql`) | 42.7.14 | BSD-2-Clause |
 | Checker Qual (dépendance du pilote PostgreSQL) | 3.55.1 | MIT |
 | Micrometer (`-core`, `-commons`, `-observation`, `-jakarta9`) | 1.18.0 | Apache-2.0 |
