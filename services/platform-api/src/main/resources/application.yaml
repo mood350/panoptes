@@ -10,6 +10,20 @@ spring:
     hikari:
       # Démarre même si la base n'est pas encore prête ; la sonde readiness le signale.
       initialization-fail-timeout: -1
+      # Les tables PANOPTES vivent dans le schéma « panoptes » (propriété du compte de migration).
+      schema: panoptes
+  # Migrations exécutées au démarrage avec le compte de migration, distinct du compte applicatif
+  # (ADR-003, D-19). Le compte applicatif reçoit ses droits des migrations elles-mêmes.
+  flyway:
+    user: ${PANOPTES_DB_MIGRATOR_USER:panoptes_migrator}
+    password: ${PANOPTES_DB_MIGRATOR_PASSWORD:}
+    schemas: panoptes
+    create-schemas: false
+    default-schema: panoptes
+    clean-disabled: true
+    validate-on-migrate: true
+    placeholders:
+      appRole: ${PANOPTES_DB_APP_USER:panoptes_app}
   mvc:
     problemdetails:
       enabled: true
