@@ -25,10 +25,12 @@ import org.springframework.transaction.support.TransactionTemplate;
  * <ul>
  *   <li>{@link #inTenant} : transaction métier limitée à un établissement ;</li>
  *   <li>{@link #resolveUser} et {@link #resolveClient} : résolution d'un principal, en lecture seule,
- *       sans contexte tenant (D-09).</li>
+ *       sans contexte tenant (D-09) ;</li>
+ *   <li>{@link #inPlatform} : transaction de plateforme, sans établissement (événements d'audit de
+ *       plateforme). L'appelant vérifie la permission de plateforme avant de l'ouvrir.</li>
  * </ul>
  *
- * <p>Les deux contextes sont exclusifs. Une transaction déjà active (imbrication) est refusée, et un
+ * <p>Les contextes sont exclusifs. Une transaction déjà active (imbrication) est refusée, et un
  * contexte trouvé au début d'une transaction (réglage de session laissé par un code fautif) est
  * refusé : la requête échoue au lieu de s'exécuter avec le contexte d'un autre établissement.
  */
@@ -37,7 +39,7 @@ public class DatabaseContext {
 
     static final List<String> CONTEXT_SETTINGS = List.of(
             "app.tenant_id", "app.principal_issuer", "app.principal_subject", "app.principal_user_id",
-            "app.client_issuer", "app.client_id");
+            "app.client_issuer", "app.client_id", "app.platform_scope");
 
     private final JdbcTemplate jdbc;
     private final TransactionTemplate readWrite;
@@ -57,6 +59,14 @@ public class DatabaseContext {
         Objects.requireNonNull(tenantId, "tenantId");
         return run(readWrite, () -> {
             set("app.tenant_id", tenantId.toString());
+            return work.apply(jdbc);
+        });
+    }
+
+    /** Exécute {@code work} dans une transaction de plateforme, sans contexte d'établissement. */
+    public <T> T inPlatform(Function<JdbcTemplate, T> work) {
+        return run(readWrite, () -> {
+            set("app.platform_scope", "on");
             return work.apply(jdbc);
         });
     }
