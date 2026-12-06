@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "source_transaction_id": "SYN-PSP-RFD-77310",
+  "transaction_type": "REFUND",
+  "channel": "API",
+  "status": "BOOKED",
+  "occurred_at": "2026-12-02T16:20:45-05:00",
+  "source_timezone": "America/New_York",
+  "related_transactions": [
+    { "source_transaction_id": "SYN-PSP-PAY-55120", "relation_type": "REFUND_OF" }
+  ],
+  "legs": [
+    {
+      "side": "DEBIT",
+      "account_scope": "INTERNAL",
+      "account_ref": "acc_tok_mrch0k4z",
+      "party_ref": "pty_tok_mrch7j2e",
+      "amount": { "value": "40.00", "currency": "USD" }
+    },
+    {
+      "side": "CREDIT",
+      "account_scope": "EXTERNAL",
+      "account_ref": "ext_tok_crd5n1qa",
+      "amount": { "value": "40.00", "currency": "USD" }
+    }
+  ]
+}
