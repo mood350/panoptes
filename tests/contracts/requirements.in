@@ -1,0 +1,5 @@
+# Outils de vérification du contrat public (CI uniquement, jamais embarqués dans une image).
+# requirements.txt = liste verrouillée avec empreintes SHA-256 (voir DEVELOPPEMENT.md).
+openapi-spec-validator==0.9.0
+rfc3339-validator==0.1.4
+pyyaml==6.0.4
