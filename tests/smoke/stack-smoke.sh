@@ -12,6 +12,8 @@ curl -fsS "$API/actuator/health/readiness" | grep -q '"UP"' || fail "platform-ap
 curl -s "$API/inconnu" | grep -q '"code":"NOT_FOUND"' || fail "format d'erreur Problem Details"
 curl -s -X DELETE "$API/actuator/health" | grep -q '"code":"METHOD_NOT_ALLOWED"' || fail "code d'erreur 405"
 curl -fsS "$KC/realms/master" >/dev/null || fail "keycloak"
+# Realm panoptes-dev sur le Keycloak réel : flux, jetons, refus (PAN-002 lot A ; obligatoire en CI).
+python3 tests/identity/keycloak_realm_smoke.py || fail "realm Keycloak panoptes-dev"
 
 # platform-api joint risk-engine par le réseau interne
 docker compose exec -T platform-api bash -c 'exec 3<>/dev/tcp/risk-engine/8000' || fail "platform-api -> risk-engine"

@@ -75,6 +75,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # Realm Keycloak versionné : contrôle statique et tests du contrôle (bibliothèque standard Python).
+      - run: python3 tests/identity/check_realm.py
+      - run: python3 -m unittest discover -s tests/identity -p "test_*.py" -v
       - run: cp .env.example .env
       - run: docker compose up -d --build --wait
       - run: bash tests/smoke/stack-smoke.sh
