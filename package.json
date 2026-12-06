@@ -1,0 +1,15 @@
+{
+  "name": "panoptes",
+  "private": true,
+  "description": "Monorepo PANOPTES. Aucune dépendance à la racine ; la console (apps/console) sera ajoutée par PAN-008.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "scripts": {
+    "dev:up": "bash scripts/dev-up.sh",
+    "dev:down": "bash scripts/dev-down.sh",
+    "dev:reset": "bash scripts/dev-reset.sh",
+    "test:smoke": "bash tests/smoke/stack-smoke.sh"
+  }
+}
