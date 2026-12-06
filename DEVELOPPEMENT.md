@@ -10,7 +10,7 @@ services/platform-api/   Java 25, Spring Boot 4.2 : API, futur BFF, accès Postg
 services/risk-engine/    Python 3.14, FastAPI : calcul statistique, SANS accès à la base
 infrastructure/
   database/              scripts d'initialisation PostgreSQL
-  identity/              Keycloak de développement (realm : PAN-002)
+  identity/              Keycloak de développement, realm panoptes-dev (PAN-002)
   docker/                conventions des images
 contracts/openapi/internal/   contrats internes (à venir)
 scripts/                 démarrage, arrêt, remise à zéro
@@ -43,7 +43,7 @@ Ou `bash scripts/dev-up.sh`. Le premier démarrage télécharge les images et le
 | Service | Adresse | Rôle |
 |---|---|---|
 | platform-api | http://127.0.0.1:8080/actuator/health/readiness | API ; prête quand PostgreSQL répond |
-| Keycloak | http://127.0.0.1:8180 | fournisseur d'identité de développement |
+| Keycloak | http://127.0.0.1:8180 | fournisseur d'identité de développement ; realm `panoptes-dev` (voir `infrastructure/identity/README.md`) |
 | PostgreSQL | non publié : `docker compose exec postgres psql -U panoptes_admin -d panoptes` | base |
 | risk-engine | non publié : réseau interne seulement | calcul |
 
@@ -66,13 +66,18 @@ python -m venv .venv && .venv/bin/pip install --no-deps --require-hashes -r requ
 cd ../..                                        # contrat public et exemples (depuis la racine)
 python -m venv tests/contracts/.venv && tests/contracts/.venv/bin/pip install --no-deps --require-hashes -r tests/contracts/requirements.txt
 tests/contracts/.venv/bin/python tests/contracts/validate_contracts.py
+python3 tests/identity/check_realm.py           # realm Keycloak : contrôle statique (bibliothèque standard)
+python3 -m unittest discover -s tests/identity -p "test_*.py"
 ```
+
+Le smoke test (`tests/smoke/stack-smoke.sh`) exécute en plus `tests/identity/keycloak_realm_smoke.py` contre le Keycloak démarré par Compose.
 
 La CI (`.github/workflows/ci.yml`) lance ces commandes puis l'environnement Compose et le smoke test, avec des droits en lecture seule et sans secret.
 
 ## Règles de l'environnement local
 
 - **Aucune donnée réelle** : données synthétiques uniquement.
+- Le realm Keycloak versionné ne contient aucun secret : ses valeurs `${...}` viennent de `.env`. Après une modification du realm, `scripts/dev-reset.sh` (l'import est ignoré si le realm existe déjà).
 - Les mots de passe de `.env.example` sont fictifs et propres au poste ; ne jamais les réutiliser ailleurs. `.env` n'est jamais versionné.
 - `risk-engine` et PostgreSQL ne partagent aucun réseau : le service Python ne peut pas joindre la base (vérifié par le smoke test et par un test Python).
 - `platform-api` se connecte avec un compte sans droits d'administration.

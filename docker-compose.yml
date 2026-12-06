@@ -30,14 +30,26 @@ services:
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.8.2@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3
-    # Mode développement (base H2 locale). Le realm PANOPTES sera ajouté par PAN-002.
-    command: ["start-dev"]
+    # Mode développement (base H2 locale). Realm panoptes-dev importé au premier démarrage
+    # (ignoré s'il existe déjà : scripts/dev-reset.sh pour le réimporter).
+    command: ["start-dev", "--import-realm"]
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USER:?voir .env.example}
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?voir .env.example}
       KC_HEALTH_ENABLED: "true"
+      # Émetteur public fixe (celui que voit le navigateur) ; les appels serveur à serveur
+      # (platform-api -> http://keycloak:8080) gardent l'adresse interne (ADR-008, D-14).
+      KC_HOSTNAME: http://localhost:${KEYCLOAK_PORT:-8180}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      # Valeurs injectées dans le realm importé (placeholders ${...}) ; jamais versionnées.
+      PLATFORM_API_PORT: ${PLATFORM_API_PORT:-8080}
+      PANOPTES_OIDC_CLIENT_SECRET: ${PANOPTES_OIDC_CLIENT_SECRET:?voir .env.example}
+      PANOPTES_DEV_INTEGRATION_A_SECRET: ${PANOPTES_DEV_INTEGRATION_A_SECRET:?voir .env.example}
+      PANOPTES_DEV_INTEGRATION_B_SECRET: ${PANOPTES_DEV_INTEGRATION_B_SECRET:?voir .env.example}
+      PANOPTES_DEV_USER_PASSWORD: ${PANOPTES_DEV_USER_PASSWORD:?voir .env.example}
     volumes:
       - keycloak-data:/opt/keycloak/data
+      - ./infrastructure/identity/realm:/opt/keycloak/data/import:ro
     ports:
       - "127.0.0.1:${KEYCLOAK_PORT:-8180}:8080"
     networks: [edge]
