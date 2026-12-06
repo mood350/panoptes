@@ -12,6 +12,32 @@ PANOPTES est distribué sous [licence MIT](LICENSE). Cette licence s'applique au
 | Contrat OpenAPI (`contracts/`) | Rédigé pour PANOPTES | Suit le format de la spécification OpenAPI 3.1 ; aucun texte de la spécification n'est copié |
 | Références aux RFC (OAuth 2.0, Problem Details, etc.) | IETF | Citées, non reproduites |
 
+## Outils de vérification du contrat (CI uniquement)
+
+`tests/contracts/requirements.txt` verrouille, avec empreintes SHA-256, les outils qui valident le contrat OpenAPI et ses exemples. Ils sont seulement exécutés par la CI et en local : **ni inclus dans une image, ni redistribués**. Aucune vulnérabilité connue (pip-audit, 6 décembre 2026).
+
+| Composant | Version | Licence (SPDX) |
+|---|---|---|
+| openapi-spec-validator | 0.9.0 | Apache-2.0 |
+| openapi-schema-validator | 0.9.0 | BSD-3-Clause |
+| jsonschema | 4.26.0 | MIT |
+| jsonschema-path | 0.5.0 | Apache-2.0 |
+| jsonschema-specifications | 2025.9.1 | MIT |
+| referencing | 0.37.0 | MIT |
+| rpds-py | 2026.9.1 | MIT |
+| attrs | 26.1.0 | MIT |
+| pathable | 0.6.0 | Apache-2.0 |
+| lazy-object-proxy | 1.13.0 | BSD-2-Clause |
+| rfc3339-validator | 0.1.4 | MIT |
+| six | 1.17.0 | MIT |
+| PyYAML | 6.0.4 | MIT |
+| pydantic, pydantic-core, pydantic-settings | 2.14.4, 2.50.5, 2.16.4 | MIT |
+| annotated-types, typing-inspection | 0.8.0, 0.4.5 | MIT |
+| python-dotenv | 1.2.4 | BSD-3-Clause |
+| typing-extensions | 4.16.0 | PSF-2.0 |
+
+Toutes ces licences sont permissives et compatibles avec MIT. Comme rien n'est redistribué, aucun avis n'est à reproduire.
+
 ## Contrôle à chaque ajout de dépendance
 
 Avant d'ajouter une dépendance, la pull request indique :
