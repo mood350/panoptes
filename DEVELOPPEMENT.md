@@ -63,6 +63,9 @@ cd services/platform-api && ./mvnw verify      # unitaires + intégration (Postg
 cd services/risk-engine
 python -m venv .venv && .venv/bin/pip install --no-deps --require-hashes -r requirements-dev.txt   # Windows : .venv/Scripts/
 .venv/bin/python -m ruff check . && .venv/bin/python -m ruff format --check . && .venv/bin/python -m pytest
+cd ../..                                        # contrat public et exemples (depuis la racine)
+python -m venv tests/contracts/.venv && tests/contracts/.venv/bin/pip install --no-deps --require-hashes -r tests/contracts/requirements.txt
+tests/contracts/.venv/bin/python tests/contracts/validate_contracts.py
 ```
 
 La CI (`.github/workflows/ci.yml`) lance ces commandes puis l'environnement Compose et le smoke test, avec des droits en lecture seule et sans secret.
