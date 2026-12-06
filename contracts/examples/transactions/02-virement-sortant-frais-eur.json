@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "source_transaction_id": "SYN-BANK-TRF-20261130-0042",
+  "transaction_type": "TRANSFER",
+  "channel": "WEB",
+  "status": "BOOKED",
+  "source_status": "EXECUTED",
+  "occurred_at": "2026-11-30T09:15:00+01:00",
+  "source_timezone": "Europe/Paris",
+  "initiation_country": "FR",
+  "payment_reference": "Facture SYN-2026-118",
+  "legs": [
+    {
+      "side": "DEBIT",
+      "leg_type": "PRINCIPAL",
+      "account_scope": "INTERNAL",
+      "account_ref": "acc_tok_c81h6t0p",
+      "party_ref": "pty_tok_m3d5s8ka",
+      "country_code": "FR",
+      "amount": { "value": "1250.00", "currency": "EUR" }
+    },
+    {
+      "side": "DEBIT",
+      "leg_type": "FEE",
+      "account_scope": "INTERNAL",
+      "account_ref": "acc_tok_c81h6t0p",
+      "party_ref": "pty_tok_m3d5s8ka",
+      "amount": { "value": "1.50", "currency": "EUR" }
+    },
+    {
+      "side": "CREDIT",
+      "leg_type": "PRINCIPAL",
+      "account_scope": "EXTERNAL",
+      "account_ref": "ext_tok_v6y2u9wl",
+      "counterparty_institution_ref": "SYNTDEFFXXX",
+      "country_code": "DE",
+      "amount": { "value": "1250.00", "currency": "EUR" }
+    }
+  ]
+}
