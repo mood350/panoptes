@@ -76,10 +76,11 @@ class ConnectionReuseIT {
     }
 
     @Test
-    void resolutionContextDoesNotSurvive() {
+    void resolutionAndPlatformContextsDoNotSurvive() {
         db.resolveUser(TenantFixtures.ISSUER, f.subjectMulti, (jdbc, user) -> user.orElseThrow());
         db.resolveClient(TenantFixtures.ISSUER, f.clientA,
                 jdbc -> jdbc.queryForObject("SELECT count(*) FROM panoptes.integration", Integer.class));
+        db.inPlatform(jdbc -> jdbc.queryForObject("SELECT count(*) FROM panoptes.audit_event", Integer.class));
         assertCleanConnection();
     }
 
@@ -127,7 +128,8 @@ class ConnectionReuseIT {
         }
         assertThat(appJdbc.queryForObject(
                 "SELECT (SELECT count(*) FROM panoptes.tenant_membership) + (SELECT count(*) FROM panoptes.integration)"
-                        + " + (SELECT count(*) FROM panoptes.tenant) + (SELECT count(*) FROM panoptes.user_account)",
+                        + " + (SELECT count(*) FROM panoptes.tenant) + (SELECT count(*) FROM panoptes.user_account)"
+                        + " + (SELECT count(*) FROM panoptes.audit_event)",
                 Integer.class)).as("lignes visibles sans contexte").isZero();
     }
 }

@@ -101,6 +101,11 @@ class SchemaGuardIT {
                         "panoptes." + table, privilege)).as(table + " " + privilege).isFalse();
             }
         }
+        // Journal d'audit en ajout seul pour l'application (ADR-010).
+        for (String privilege : List.of("UPDATE", "DELETE", "TRUNCATE", "REFERENCES", "TRIGGER")) {
+            assertThat(admin.queryForObject("SELECT has_table_privilege(?, 'panoptes.audit_event', ?)", Boolean.class,
+                    app, privilege)).as("audit_event " + privilege).isFalse();
+        }
         // Aucune suppression ni vidage sur les tables d'identité, sauf retrait d'un rôle.
         for (String table : List.of("tenant", "user_account", "tenant_membership", "integration", "platform_role_assignment")) {
             for (String privilege : List.of("DELETE", "TRUNCATE")) {
