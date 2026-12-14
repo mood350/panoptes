@@ -64,7 +64,7 @@ Licences et dépendances
 Développement agentique
 - Un agent orchestrateur répartit le travail entre agents spécialisés (architecture, backend Java, Python, infrastructure, frontend, QA, sécurité, documentation).
 - Chaque agent reçoit une mission, un périmètre de fichiers, ses dépendances, des critères d'acceptation et des tests ; il rend un rapport de résultat. Aucun agent ne modifie librement tout le dépôt.
-- Toute modification passe par une branche, une PR et une revue humaine.
+- Toute modification passe par une branche et une PR. Une PR dont la CI est verte est fusionnée automatiquement (`.github/workflows/auto-merge.yml`) ; un agent ne fusionne jamais lui-même.
 Definition of Done
 Une tâche est terminée uniquement lorsque ses critères d'acceptation sont vérifiés, les tests pertinents passent, la documentation/les contrats sont à jour, aucun contrôle n'a été neutralisé et un humain peut examiner un diff limité et compréhensible.
 Documentation

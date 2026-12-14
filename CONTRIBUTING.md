@@ -14,7 +14,7 @@ PANOPTES est un projet open source sous [licence MIT](LICENSE). Les contribution
 1. **Issue d'abord** pour tout changement important : décrivez le besoin avant d'écrire du code.
 2. **Une branche par tâche**, à partir de `main` : `feature/<sujet>`, `fix/<sujet>`, `docs/<sujet>` ou `chore/<sujet>`.
 3. **Pull request** vers `main`. Décrivez l'objectif, les fichiers modifiés, les tests exécutés et leurs résultats, ainsi que les limites connues.
-4. **Revue obligatoire.** Aucune contribution n'est fusionnée sans la revue et l'approbation d'un mainteneur, y compris celles des mainteneurs eux-mêmes ([CODEOWNERS](.github/CODEOWNERS)).
+4. **Fusion automatique.** Une PR est fusionnée automatiquement dès que toutes ses vérifications CI sont vertes (workflow `.github/workflows/auto-merge.yml`). Les brouillons et les PR qui modifient `.github/` ne sont fusionnés qu'après la revue et l'approbation d'un mainteneur ([CODEOWNERS](.github/CODEOWNERS)).
 5. **Vérifications CI au vert** avant fusion. Aucun test, contrôle ou scan n'est désactivé ou affaibli pour faire passer une PR.
 
 ## Tests
